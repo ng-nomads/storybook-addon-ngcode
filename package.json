@@ -1,22 +1,24 @@
 {
-  "name": "@ng-nomads/storybook-addon-code",
-  "version": "1.0.3",
-  "description": "Show the HTML, TypeScript and SCSS of each Storybook story, with a copy button.",
+  "name": "@ng-nomads/storybook-addon-ngcode",
+  "version": "1.0.0",
+  "description": "Show the HTML, TypeScript and SCSS of each Storybook story, with a copy button. Angular stories get the code made from the component.",
   "keywords": [
     "storybook-addon",
+    "angular",
     "code",
     "source",
     "snippet",
-    "angular",
-    "panel"
+    "template",
+    "panel",
+    "signals"
   ],
-  "homepage": "https://storybook-addon-code.ngnomads.dev/",
+  "homepage": "https://storybook-addon-ngcode.ngnomads.dev/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ng-nomads/storybook-addon-code.git"
+    "url": "git+https://github.com/ng-nomads/storybook-addon-ngcode.git"
   },
   "bugs": {
-    "url": "https://github.com/ng-nomads/storybook-addon-code/issues"
+    "url": "https://github.com/ng-nomads/storybook-addon-ngcode/issues"
   },
   "license": "MIT",
   "author": "ng-nomads",
@@ -31,6 +33,10 @@
       "types": "./dist/preview.d.ts",
       "default": "./dist/preview.js"
     },
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "default": "./dist/tabs.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -42,25 +48,41 @@
   "scripts": {
     "build": "tsup",
     "check": "tsc --noEmit",
-    "prepublishOnly": "npm run check && npm run build"
+    "test": "vitest run",
+    "prepublishOnly": "npm run check && npm run build && npm test"
   },
   "dependencies": {
     "@storybook/icons": "^2.1.0"
   },
   "peerDependencies": {
+    "@angular/core": ">=21.0.0 <23.0.0",
+    "@storybook/angular": "^11.0.0",
+    "@storybook/angular-vite": "^11.0.0",
     "react": "^18.0.0 || ^19.0.0",
     "storybook": "^11.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/core": {
+      "optional": true
+    },
+    "@storybook/angular": {
+      "optional": true
+    },
+    "@storybook/angular-vite": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
     "react": "^19.0.0",
-    "storybook": "^11.0.7",
+    "storybook": "^11.1.0",
     "tsup": "^8.0.0",
-    "typescript": "^5.6.0"
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.0"
   },
   "storybook": {
     "displayName": "Code",
-    "icon": "https://unpkg.com/@ng-nomads/storybook-addon-code/static/icon.png",
+    "icon": "https://unpkg.com/@ng-nomads/storybook-addon-ngcode/static/icon.png",
     "supportedFrameworks": [
       "angular",
       "react",

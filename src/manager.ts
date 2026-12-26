@@ -1,12 +1,13 @@
 /**
  * Manager side: a "Code" panel next to Controls and Actions that shows the
- * HTML / TS / SCSS of the current story and follows the controls.
+ * HTML / TS / SCSS of the current story and follows the controls. Angular stories
+ * get Angular file names as tab labels, for example `button.component.html`.
  */
 import React from 'react';
 import { AddonPanel, Placeholder } from 'storybook/internal/components';
 import { addons, types, useChannel, useStorybookState } from 'storybook/manager-api';
 
-import { CodeTabs } from './code-tabs';
+import { CodeTabs } from './panel/code-tabs';
 import { ADDON_ID, type CodePayload, EVENTS, PANEL_ID } from './constants';
 
 const h = React.createElement;
@@ -25,7 +26,7 @@ function CodePanel(): React.ReactElement {
   if (!code) {
     return h(Placeholder, null, 'This story has no code sample.');
   }
-  return h(CodeTabs, { key: storyId, code });
+  return h(CodeTabs, { key: storyId, code, labels: payload?.labels });
 }
 
 addons.register(ADDON_ID, () => {

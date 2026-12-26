@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  entry: ['src/index.ts', 'src/manager.ts', 'src/preview.ts'],
+  entry: ['src/index.ts', 'src/manager.ts', 'src/preview.ts', 'src/tabs.ts'],
   format: ['esm'],
   dts: true,
   clean: true,

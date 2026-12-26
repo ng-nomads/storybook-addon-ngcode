@@ -1,4 +1,4 @@
-# Publishes the docs site at https://storybook-addon-code.ngnomads.dev/ from README.md.
+# Publishes the docs site at https://storybook-addon-ngcode.ngnomads.dev/ from README.md.
 # The template lives in ng-nomads/ng-nomads.github.io.
 name: Pages
 on:
@@ -16,7 +16,7 @@ jobs:
   site:
     uses: ng-nomads/ng-nomads.github.io/.github/workflows/readme-site.yml@main
     with:
-      name: storybook-addon-code
-      npm: '@ng-nomads/storybook-addon-code'
-      github: ng-nomads/storybook-addon-code
-      url: 'https://storybook-addon-code.ngnomads.dev/'
+      name: storybook-addon-ngcode
+      npm: '@ng-nomads/storybook-addon-ngcode'
+      github: ng-nomads/storybook-addon-ngcode
+      url: 'https://storybook-addon-ngcode.ngnomads.dev/'

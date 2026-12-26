@@ -2,3 +2,6 @@ node_modules
 dist
 *.tgz
 .npmrc
+
+# The demo copies the addon instead of linking it; its .npmrc holds no secret.
+!demo/.npmrc
