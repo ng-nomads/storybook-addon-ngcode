@@ -1,0 +1,32 @@
+{
+  "name": "storybook-addon-ngcode-demo",
+  "version": "0.0.0",
+  "scripts": {
+    "storybook": "ng run demo:storybook",
+    "build-storybook": "ng run demo:build-storybook"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^2.7.3",
+    "@angular-devkit/architect": "^0.2203.0",
+    "@angular-devkit/core": "^22.3.0",
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "@ng-nomads/storybook-addon-ngcode": "file:..",
+    "@storybook/angular-vite": "^11.1.0",
+    "@types/node": "^22.0.0",
+    "storybook": "^11.1.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.0"
+  },
+  "description": "A small Angular workspace that shows the addon in a real Storybook."
+}

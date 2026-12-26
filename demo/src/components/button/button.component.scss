@@ -1,0 +1,19 @@
+button {
+  font: inherit;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #c2410c;
+  cursor: pointer;
+}
+.primary {
+  background: #ea580c;
+  color: #fff;
+}
+.secondary {
+  background: #fff;
+  color: #c2410c;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
