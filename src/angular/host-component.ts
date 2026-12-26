@@ -62,10 +62,15 @@ function classBody(members: TemplateMembers, args: Args): string[] {
   return [...fields, ...(fields.length && methods.length ? [''] : []), ...methods];
 }
 
+/** The name of the host class: `ButtonComponent` gives `ButtonExampleComponent`. */
+export function hostClassName(className: string): string {
+  return `${className.replace(/Component$/, '')}ExampleComponent`;
+}
+
 /** The class declaration; an empty class stays on one line. */
-function classBlock(body: string[]): string {
-  if (!body.length) return 'export class ExampleComponent {}';
-  return `export class ExampleComponent {\n${body.join('\n')}\n}`;
+function classBlock(name: string, body: string[]): string {
+  if (!body.length) return `export class ${name} {}`;
+  return `export class ${name} {\n${body.join('\n')}\n}`;
 }
 
 /** The whole TS file of the host component. */
@@ -76,11 +81,11 @@ export function generateHostComponent(input: HostInput): string {
     importLine(input.className, input.importPath),
     '',
     '@Component({',
-    "  selector: 'app-example',",
+    `  selector: 'app-${kebabName(input.className)}-example',`,
     `  imports: [${input.className}],`,
     templateProperty(input.template),
     '})',
-    classBlock(classBody(members, input.args)),
+    classBlock(hostClassName(input.className), classBody(members, input.args)),
     '',
   ].join('\n');
 }

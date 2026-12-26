@@ -69,18 +69,18 @@ A story is an Angular story when its `component` is an Angular component class (
   import { ButtonComponent } from '@acme/ui';
 
   @Component({
-    selector: 'app-example',
+    selector: 'app-button-example',
     imports: [ButtonComponent],
     template: `
       <acme-button label="Save" (clicked)="onClicked($event)"></acme-button>
     `,
   })
-  export class ExampleComponent {
+  export class ButtonExampleComponent {
     protected onClicked(event: unknown): void {}
   }
   ```
 
-  There is no NgModule and no `standalone: true` (standalone is the default from Angular 19). The class gets a method for each handler the template calls and a field for each simple name the template reads, with the arg value as its start value. Without an import path, a comment in the code asks you to set one.
+  The host is named after the component: `ButtonComponent` gives `ButtonExampleComponent` with the selector `app-button-example`. There is no NgModule and no `standalone: true` (standalone is the default from Angular 19). The class gets a method for each handler the template calls and a field for each simple name the template reads, with the arg value as its start value. Without an import path, a comment in the code asks you to set one.
 - **Tab labels.** Tabs are named after the component class: `ButtonComponent` gives `button.component.html`, `button.component.ts` and `button.component.scss`. When the class name is not known, the tabs are HTML, TS and SCSS.
 
 Hand-written files always win, file by file: write only `scss`, and the HTML and TS are still made for you.

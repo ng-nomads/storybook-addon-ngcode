@@ -34,13 +34,13 @@ describe('generateHostComponent', () => {
         "import { ButtonComponent } from '@acme/ui';",
         '',
         '@Component({',
-        "  selector: 'app-example',",
+        "  selector: 'app-button-example',",
         '  imports: [ButtonComponent],',
         '  template: `',
         '    <acme-button label="Save" (clicked)="onClicked($event)"></acme-button>',
         '  `,',
         '})',
-        'export class ExampleComponent {',
+        'export class ButtonExampleComponent {',
         '  protected onClicked(event: unknown): void {}',
         '}',
         '',
@@ -66,7 +66,7 @@ describe('generateHostComponent', () => {
     const ts = generateHostComponent({ className: 'DataTableComponent', template: '<x></x>', args: {} });
     expect(ts).toContain(IMPORT_PATH_HINT);
     expect(ts).toContain("import { DataTableComponent } from './data-table.component';");
-    expect(ts).toContain('export class ExampleComponent {}');
+    expect(ts).toContain('export class DataTableExampleComponent {}');
   });
 
   it('escapes backticks and ${ in the template', () => {
