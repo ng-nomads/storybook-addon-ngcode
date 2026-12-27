@@ -1,0 +1,10 @@
+<table>
+  <caption>
+    <!-- The icon before the caption. -->
+    <ng-content select="[slot=icon]" />
+    {{ title }}
+  </caption>
+  <!-- The header row. -->
+  <ng-content select="acme-card-header"></ng-content>
+  <ng-content />
+</table>
