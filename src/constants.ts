@@ -49,6 +49,21 @@ export type NgCodeParameter =
   | (CodeFiles & NgCodeOptions)
   | ((args: Record<string, unknown>) => CodeFiles);
 
+/** The manifest options. Read at build time by the preset (see `src/manifest/options.ts`). */
+export interface NgCodeManifestOptions {
+  /** The tsconfig file used to read the component types, relative to the project root. */
+  tsconfig?: string;
+}
+
+/**
+ * The addon options, in `main.ts` (`{ name, options }`) or in
+ * `definePreview({ addons: [ngcode({ ... })] })`. All are optional.
+ */
+export interface NgCodeAddonOptions {
+  /** Writes `manifests/ngcode.json` on `storybook build`. Default: off. */
+  manifest?: boolean | NgCodeManifestOptions;
+}
+
 export interface CodePayload {
   storyId: string;
   code: CodeFiles | null;

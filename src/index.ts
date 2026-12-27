@@ -4,6 +4,7 @@
  */
 import { definePreviewAddon } from 'storybook/internal/csf';
 
+import type { NgCodeAddonOptions } from './constants';
 import * as previewAnnotations from './preview';
 
 export {
@@ -14,6 +15,8 @@ export {
   type CodeLabels,
   type CodeParameter,
   NGCODE_PARAM_KEY,
+  type NgCodeAddonOptions,
+  type NgCodeManifestOptions,
   type NgCodeOptions,
   type NgCodeParameter,
   PANEL_ID,
@@ -25,5 +28,7 @@ export type { StoryCode } from './angular/angular-files';
 /**
  * The preview annotations for CSF Next projects:
  * `definePreview({ addons: [ngcode()] })` in `.storybook/preview.ts`.
+ * The options do not change the preview. The preset reads them from the preview
+ * file at build time, for example `ngcode({ manifest: true })`.
  */
-export default () => definePreviewAddon(previewAnnotations);
+export default (_options?: NgCodeAddonOptions) => definePreviewAddon(previewAnnotations);

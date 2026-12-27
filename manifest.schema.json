@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://storybook-addon-ngcode.ngnomads.dev/manifest.schema.json",
+  "title": "ngcode component manifest",
+  "description": "The file manifests/ngcode.json that @ng-nomads/storybook-addon-ngcode writes on storybook build. It gives the public API of each Angular component and the code of each story. schemaVersion changes when a field changes meaning.",
+  "type": "object",
+  "required": ["schemaVersion", "generator", "components", "warnings"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "generator": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": { "name": { "type": "string" }, "version": { "type": "string" } }
+    },
+    "components": { "type": "array", "items": { "$ref": "#/$defs/component" } },
+    "warnings": { "type": "array", "items": { "$ref": "#/$defs/warning" } }
+  },
+  "$defs": {
+    "origin": {
+      "description": "Where a value came from. source: the TypeScript syntax of the component. types: the TypeScript type checker. template: the component template. story: the CSF file. preview: the preview file. generator: the ngcode code generator. index: the Storybook index.",
+      "enum": ["source", "types", "template", "story", "preview", "generator", "index"]
+    },
+    "fieldSources": {
+      "description": "For each field of the object that is set: where its value came from.",
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/origin" }
+    },
+    "component": {
+      "type": "object",
+      "required": ["id", "title", "name", "selector", "selectors", "sourceFile", "standalone", "exportAs", "inputs", "outputs", "slots", "queries", "signals", "states", "fieldSources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "description": "The Storybook component id, for example button." },
+        "title": { "type": "string" },
+        "name": { "type": "string", "description": "The class name." },
+        "selector": { "type": "string", "description": "The selector as written." },
+        "selectors": { "type": "array", "items": { "$ref": "#/$defs/selector" } },
+        "importPath": { "type": "string", "description": "From parameters.ngcode.importPath." },
+        "sourceFile": { "type": "string", "description": "Relative to the project root." },
+        "standalone": { "type": "boolean" },
+        "exportAs": { "type": "array", "items": { "type": "string" }, "description": "The names for #ref=\"name\"." },
+        "description": { "type": "string" },
+        "deprecated": { "type": "string" },
+        "inputs": { "type": "array", "items": { "$ref": "#/$defs/input" } },
+        "outputs": { "type": "array", "items": { "$ref": "#/$defs/output" } },
+        "slots": { "type": "array", "items": { "$ref": "#/$defs/slot" } },
+        "queries": { "type": "array", "items": { "$ref": "#/$defs/query" } },
+        "signals": { "type": "array", "items": { "$ref": "#/$defs/signal" } },
+        "states": { "type": "array", "items": { "$ref": "#/$defs/state" } },
+        "fieldSources": { "$ref": "#/$defs/fieldSources" }
+      }
+    },
+    "selector": {
+      "type": "object",
+      "required": ["text", "attributes", "classes"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string" },
+        "element": { "type": "string" },
+        "attributes": { "type": "array", "items": { "type": "string" }, "description": "name or name=value." },
+        "classes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "input": {
+      "type": "object",
+      "required": ["name", "property", "required", "api", "declaration", "fieldSources"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "description": "The public name in templates (the alias when there is one)." },
+        "property": { "type": "string" },
+        "type": { "type": "string", "description": "The type that the input accepts." },
+        "valueType": { "type": "string", "description": "With a transform: the type after the transform." },
+        "required": { "type": "boolean" },
+        "defaultValue": { "type": "string", "description": "Source text, or computed when it is not a literal." },
+        "api": { "enum": ["signal", "model", "decorator"] },
+        "declaration": { "enum": ["input()", "input.required()", "model()", "model.required()", "@Input()", "inputs"] },
+        "transform": { "type": "string" },
+        "description": { "type": "string" },
+        "deprecated": { "type": "string" },
+        "fieldSources": { "$ref": "#/$defs/fieldSources" }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": ["name", "property", "declaration", "fieldSources"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "property": { "type": "string" },
+        "type": { "type": "string", "description": "The type of the emitted value." },
+        "declaration": { "enum": ["output()", "outputFromObservable()", "@Output()", "model()", "outputs"] },
+        "fromModel": { "const": true },
+        "twoWayBinding": { "type": "string", "description": "For a model() change event: the name in [(name)]." },
+        "description": { "type": "string" },
+        "deprecated": { "type": "string" },
+        "fieldSources": { "$ref": "#/$defs/fieldSources" }
+      }
+    },
+    "slot": {
+      "type": "object",
+      "required": ["selector", "fieldSources"],
+      "additionalProperties": false,
+      "properties": {
+        "selector": { "type": "string", "description": "* for the default slot." },
+        "description": { "type": "string" },
+        "fieldSources": { "$ref": "#/$defs/fieldSources" }
+      }
+    },
+    "query": {
+      "type": "object",
+      "required": ["property", "declaration", "multiple", "required", "locator", "locatorKind", "template", "fieldSources"],
+      "additionalProperties": false,
+      "properties": {
+        "property": { "type": "string" },
+        "declaration": { "enum": ["contentChild()", "contentChild.required()", "contentChildren()", "@ContentChild()", "@ContentChildren()"] },
+        "multiple": { "type": "boolean" },
+        "required": { "type": "boolean" },
+        "locator": { "type": "string", "description": "A class name, or a quoted template ref name." },
+        "locatorKind": { "enum": ["type", "ref"] },
+        "read": { "type": "string" },
+        "template": { "type": "boolean", "description": "True when the query gives a TemplateRef." },
+        "resultType": { "type": "string" },
+        "context": { "$ref": "#/$defs/templateContext" },
+        "description": { "type": "string" },
+        "fieldSources": { "$ref": "#/$defs/fieldSources" }
+      }
+    },
+    "templateContext": {
+      "type": "object",
+      "required": ["type", "properties"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string" },
+        "properties": {
+          "type": "array",
+          "description": "$implicit is the value of let-name.",
+          "items": {
+            "type": "object",
+            "required": ["name", "type"],
+            "additionalProperties": false,
+            "properties": { "name": { "type": "string" }, "type": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "signal": {
+      "type": "object",
+      "required": ["name", "declaration", "writable", "fieldSources"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "declaration": { "enum": ["signal()", "computed()", "linkedSignal()"] },
+        "type": { "type": "string", "description": "The type of the value." },
+        "writable": { "type": "boolean" },
+        "description": { "type": "string" },
+        "fieldSources": { "$ref": "#/$defs/fieldSources" }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": ["id", "name", "exportName", "args", "computedArgs", "codeStatus", "fieldSources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "description": "The Storybook story id." },
+        "name": { "type": "string" },
+        "exportName": { "type": "string" },
+        "description": { "type": "string" },
+        "args": { "type": "object", "description": "The literal args after the preview, meta and story args are merged." },
+        "computedArgs": { "type": "array", "items": { "type": "string" }, "description": "Args that are not literals. They are not in args." },
+        "codeStatus": { "enum": ["ready", "computed", "none"] },
+        "reason": { "type": "string" },
+        "html": { "type": "string", "description": "The same text as the HTML tab of the ngcode panel." },
+        "ts": { "type": "string", "description": "The same text as the TS tab of the ngcode panel." },
+        "scss": { "type": "string" },
+        "fieldSources": { "$ref": "#/$defs/fieldSources" }
+      },
+      "if": { "properties": { "codeStatus": { "const": "computed" } } },
+      "then": { "required": ["reason"], "properties": { "reason": { "type": "string" }, "html": false, "ts": false } }
+    },
+    "warning": {
+      "type": "object",
+      "required": ["component", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "component": { "type": "string" },
+        "file": { "type": "string" },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}
