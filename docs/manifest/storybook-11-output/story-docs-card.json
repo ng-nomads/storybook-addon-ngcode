@@ -1,0 +1,77 @@
+{
+  "components": {
+    "card": {
+      "id": "card",
+      "name": "CardComponent",
+      "path": "./src/components/card/card.stories.ts",
+      "stories": {
+        "card--custom-template": {
+          "id": "card--custom-template",
+          "name": "Custom Template",
+          "snippet": "import { Component } from '@angular/core';\nimport { CardComponent } from './card.component';\nimport { CardFooterDirective, CardHeaderComponent } from './card.component';\n\n@Component({\n  selector: 'app-demo',\n  imports: [CardComponent, CardFooterDirective, CardHeaderComponent],\n  template: `\n    <acme-card [title]=\"'Release notes'\" [elevated]=\"true\">\n      <p>Version 1.0 adds Angular code.</p>\n    </acme-card>`,\n})\nexport class DemoComponent {}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { CardComponent } from './card.component';\nimport { CardFooterDirective, CardHeaderComponent } from './card.component';\n\n@Component({\n  selector: 'app-demo',\n  imports: [CardComponent, CardFooterDirective, CardHeaderComponent],\n  template: `\n    <acme-card",
+            {
+              "kind": "prop",
+              "arg": "title",
+              "text": " [title]=\"'Release notes'\"",
+              "space": " "
+            },
+            {
+              "kind": "prop",
+              "arg": "elevated",
+              "text": " [elevated]=\"true\"",
+              "space": " "
+            },
+            ">\n      <p>Version 1.0 adds Angular code.</p>\n    </acme-card>`,\n})\nexport class DemoComponent {}"
+          ],
+          "description": "The render builds its template from the args at run time: the manifest marks it `computed`."
+        },
+        "card--generated-with-content": {
+          "id": "card--generated-with-content",
+          "name": "Generated With Content",
+          "snippet": "import { Component } from '@angular/core';\nimport { CardComponent } from './card.component';\nimport { CardFooterDirective, CardHeaderComponent } from './card.component';\n\n@Component({\n  selector: 'app-demo',\n  imports: [CardComponent, CardFooterDirective, CardHeaderComponent],\n  template: `\n    <acme-card\n      [title]=\"'Plain card'\"\n      [elevated]=\"false\"\n      (closed)=\"closed($event)\"\n    />`,\n})\nexport class DemoComponent {\n  closed(event: unknown) {}\n}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { CardComponent } from './card.component';\nimport { CardFooterDirective, CardHeaderComponent } from './card.component';\n\n@Component({\n  selector: 'app-demo',\n  imports: [CardComponent, CardFooterDirective, CardHeaderComponent],\n  template: `\n    <acme-card\n      [title]=\"",
+            {
+              "kind": "bind",
+              "arg": "title",
+              "text": "'Plain card'"
+            },
+            "\"\n      [elevated]=\"",
+            {
+              "kind": "bind",
+              "arg": "elevated",
+              "text": "false"
+            },
+            "\"\n      (closed)=\"closed($event)\"\n    />`,\n})\nexport class DemoComponent {\n  closed(event: unknown) {}\n}"
+          ],
+          "description": "Generated code with projected content from parameters.ngcode.content."
+        },
+        "card--slots-and-footer": {
+          "id": "card--slots-and-footer",
+          "name": "Slots And Footer",
+          "snippet": "import { Component } from '@angular/core';\nimport { CardComponent } from './card.component';\nimport { CardFooterDirective, CardHeaderComponent } from './card.component';\n\n@Component({\n  selector: 'app-demo',\n  imports: [CardComponent, CardFooterDirective, CardHeaderComponent],\n  template: `\n    <acme-card [title]=\"title\" [elevated]=\"elevated\" (closed)=\"onClosed()\">\n      <span slot=\"icon\">*</span>\n      <acme-card-header>Version 1.1</acme-card-header>\n      <p>Slots and a typed footer template.</p>\n      <ng-template acmeCardFooter let-title let-close=\"close\">\n        <button type=\"button\" (click)=\"close()\">Close {{ title }}</button>\n      </ng-template>\n    </acme-card>`,\n})\nexport class DemoComponent {\n  title = 'Release notes';\n  elevated = true;\n  closed(event: unknown) {}\n}",
+          "warning": "Incomplete snippet: `onClosed` could not be provided, since the story declares no such arg.",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { CardComponent } from './card.component';\nimport { CardFooterDirective, CardHeaderComponent } from './card.component';\n\n@Component({\n  selector: 'app-demo',\n  imports: [CardComponent, CardFooterDirective, CardHeaderComponent],\n  template: `\n    <acme-card [title]=\"title\" [elevated]=\"elevated\" (closed)=\"onClosed()\">\n      <span slot=\"icon\">*</span>\n      <acme-card-header>Version 1.1</acme-card-header>\n      <p>Slots and a typed footer template.</p>\n      <ng-template acmeCardFooter let-title let-close=\"close\">\n        <button type=\"button\" (click)=\"close()\">Close {{ title }}</button>\n      </ng-template>\n    </acme-card>`,\n})\nexport class DemoComponent {\n  title = ",
+            {
+              "kind": "field",
+              "arg": "title",
+              "text": "'Release notes'"
+            },
+            ";\n  elevated = ",
+            {
+              "kind": "field",
+              "arg": "elevated",
+              "text": "true"
+            },
+            ";\n  closed(event: unknown) {}\n}"
+          ],
+          "description": "All three slots and the footer template, in a literal template."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

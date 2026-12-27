@@ -1,0 +1,118 @@
+{
+  "components": {
+    "card": {
+      "id": "card",
+      "path": "./src/components/card/card.stories.ts",
+      "name": "CardComponent",
+      "description": "A card with a title. The body is the projected content.",
+      "jsDocTags": {},
+      "argTypes": {
+        "close": {
+          "name": "close",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "() => void"
+            },
+            "defaultValue": {}
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "The footer template. Its context gives the title and a close function.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "Signal<TemplateRef<any> | undefined>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "isClosed": {
+          "name": "isClosed",
+          "description": "True after the card is closed.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "WritableSignal<boolean>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "elevated": {
+          "name": "elevated",
+          "description": "Adds a shadow when true.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": false
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "The heading of the card.",
+          "type": {
+            "name": "string",
+            "required": true
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {}
+          }
+        },
+        "closed": {
+          "name": "closed",
+          "description": "Sent when the close button is clicked. An `@Output()` for older code.",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "action": "closed",
+          "table": {
+            "category": "outputs",
+            "type": {
+              "summary": "EventEmitter"
+            },
+            "defaultValue": {}
+          }
+        }
+      },
+      "apiDescription": "## Inputs\n\n```\nexport type CardComponentInputs = {\n  /**\n   * Adds a shadow when true.\n   *\n   * @default false\n   */\n  elevated?: boolean;\n  /** The heading of the card. */\n  title: string;\n}\n```\n\n## Outputs\n\n```\nexport type CardComponentOutputs = {\n  /** Sent when the close button is clicked. An `@Output()` for older code. */\n  closed: EventEmitter;\n}\n```",
+      "angularComponentMeta": {
+        "name": "CardComponent",
+        "selector": "acme-card",
+        "standalone": true,
+        "inputs": [
+          "elevated",
+          "title"
+        ],
+        "outputs": [
+          "closed"
+        ],
+        "enums": []
+      },
+      "renderer": "angular"
+    }
+  }
+}

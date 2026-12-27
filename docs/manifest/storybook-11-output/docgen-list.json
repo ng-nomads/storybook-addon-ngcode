@@ -1,0 +1,258 @@
+{
+  "components": {
+    "list": {
+      "id": "list",
+      "path": "./src/components/list/list.stories.ts",
+      "name": "ListComponent",
+      "description": "A list of items with one selected item.",
+      "jsDocTags": {},
+      "argTypes": {
+        "count": {
+          "name": "count",
+          "description": "The number of items.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "Signal<number>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "expanded": {
+          "name": "expanded",
+          "description": "True when all items are shown.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "WritableSignal<boolean>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "highlightedId": {
+          "name": "highlightedId",
+          "description": "The highlighted item. It follows the selected item.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "WritableSignal<string | null>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "hoverId": {
+          "name": "hoverId",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "WritableSignal<string | null>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "itemTemplate": {
+          "name": "itemTemplate",
+          "description": "The template of one item.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "Signal<TemplateRef<any> | undefined>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "scrolled": {
+          "name": "scrolled",
+          "description": "Sent with the scroll position. Made from an observable.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "OutputRef<number>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "visibleItems": {
+          "name": "visibleItems",
+          "description": "The items that are shown.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "Signal<ListItem[]>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "emptyText": {
+          "name": "emptyText",
+          "description": "The text when there are no items. An `@Input()` for older code.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "No items"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "The items to show.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum",
+            "required": true
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "ListItem[]"
+            },
+            "defaultValue": {}
+          }
+        },
+        "limit": {
+          "name": "limit",
+          "description": "The most items to show. Written `limit` in templates.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": 5
+            }
+          }
+        },
+        "selectedId": {
+          "name": "selectedId",
+          "description": "The id of the selected item. Two-way binding: `[(selectedId)]`.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "string | null"
+            },
+            "defaultValue": {
+              "summary": null
+            }
+          }
+        },
+        "itemClick": {
+          "name": "itemClick",
+          "description": "Sent when an item is clicked.",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "action": "itemClick",
+          "table": {
+            "category": "outputs",
+            "type": {
+              "summary": "ListItem"
+            },
+            "defaultValue": {}
+          }
+        },
+        "selectedIdChange": {
+          "name": "selectedIdChange",
+          "description": "The id of the selected item. Two-way binding: `[(selectedId)]`.",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "action": "selectedIdChange",
+          "table": {
+            "category": "outputs",
+            "type": {
+              "summary": "(e: string | null) => void"
+            }
+          }
+        },
+        "scroll": {
+          "name": "scroll",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(event: Event) => void"
+            },
+            "defaultValue": {}
+          }
+        },
+        "select": {
+          "name": "select",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(item: ListItem) => void"
+            },
+            "defaultValue": {}
+          }
+        }
+      },
+      "apiDescription": "## Inputs\n\n```\nexport type ListComponentInputs = {\n  /**\n   * The text when there are no items. An `@Input()` for older code.\n   *\n   * @default No items\n   */\n  emptyText?: string;\n  /** The items to show. */\n  items: ListItem[];\n  /**\n   * The most items to show. Written `limit` in templates.\n   *\n   * @default 5\n   */\n  limit?: number;\n  /**\n   * The id of the selected item. Two-way binding: `[(selectedId)]`.\n   *\n   * @default null\n   */\n  selectedId?: string | null; // two-way: [(selectedId)]\n}\n```\n\n## Outputs\n\n```\nexport type ListComponentOutputs = {\n  /** Sent when an item is clicked. */\n  itemClick: ListItem;\n  /** The id of the selected item. Two-way binding: `[(selectedId)]`. */\n  selectedIdChange: (e: string | null) => void;\n}\n```",
+      "angularComponentMeta": {
+        "name": "ListComponent",
+        "selector": "acme-list",
+        "standalone": true,
+        "inputs": [
+          "emptyText",
+          "items",
+          "limit",
+          "selectedId"
+        ],
+        "outputs": [
+          "itemClick",
+          "selectedIdChange"
+        ],
+        "enums": []
+      },
+      "renderer": "angular"
+    }
+  }
+}

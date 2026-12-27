@@ -44,6 +44,7 @@ Works with Storybook 11. The Angular extras need Angular 21 or 22 (the versions 
 - [Turn off the built-in code panel](#turn-off-the-built-in-code-panel)
 - [Story parameters](#story-parameters)
 - [Options](#options)
+- [Component manifest (optional)](#component-manifest-optional)
 - [Tabs on a docs page](#tabs-on-a-docs-page)
 - [API](#api)
 - [Moving from storybook-addon-code](#moving-from-storybook-addon-code)
@@ -163,6 +164,34 @@ export const WithBody: Story = {
 };
 ```
 
+## Component manifest (optional)
+
+`storybook build` can write `manifests/ngcode.json`: the public API of each Angular component and the code of each story, for AI agents and tools such as mcpify. It is off by default. When it is off, the addon works as in 1.0.x.
+
+```ts
+// .storybook/main.ts
+addons: [{ name: '@ng-nomads/storybook-addon-ngcode', options: { manifest: true } }],
+// or in .storybook/preview.ts (read from the file at build time)
+definePreview({ addons: [ngcode({ manifest: true })] });
+```
+
+`manifest: { tsconfig: 'tsconfig.lib.json' }` sets the tsconfig used to read types (default: `.storybook/tsconfig.json`, else `tsconfig.json`). The file is written through Storybook's manifest step, so `features.componentsManifest` must be on (the default in `@storybook/angular-vite`). In `storybook dev`, it is made only when `/manifests/ngcode.json` is asked for; the dev start does not slow down. The file never changes Storybook's own `manifests/components.json`.
+
+The contract is [`manifest.schema.json`](manifest.schema.json) (in the package: `@ng-nomads/storybook-addon-ngcode/manifest.schema.json`). Each component has identity (`name`, `selectors`, `importPath`, `standalone`, `exportAs`, `description`, `deprecated`), `inputs`, `outputs`, `slots`, `queries` (template slots with their context type), `signals` and `states`. Each state has the story id, the literal `args`, and the `html` and `ts` that the panel shows. A value that is not a literal is marked `computed`, not guessed. Each object has `fieldSources`, which tells where each field came from. Read [docs/manifest/design.md](docs/manifest/design.md) for how it works and its limits.
+
+What Storybook 11 already writes for Angular, from a real build of the demo ([files](docs/manifest/storybook-11-output/)): `manifests/components.json` is an index that points to a docgen file and a story-docs file per component.
+
+| Topic | Storybook 11 `components.json` (Angular) | ngcode manifest |
+| --- | --- | --- |
+| Inputs | Public name, type, default, description, required. Sorted by name. | Also the property name of an alias, `input()` / `model()` / `@Input()`, the transform and the type after it. In definition order. |
+| Outputs | `output()`, `@Output()` and `model()` change events. `outputFromObservable()` shows as a property. | All four kinds; a `model()` change event is marked for `[(name)]`. |
+| `ng-content` slots | Not there. | Each selector in template order, with the HTML comment before it. |
+| Template slots (`contentChild` `TemplateRef`) | A property of type `Signal<TemplateRef<any>>`. The context is lost. | The query, required or not, and the context type with its properties (`let-item`). |
+| `exportAs` | Not there. | The names for `#ref="name"`. |
+| Signals | Under "properties", with protected members and methods mixed in. | Public `signal()`, `computed()` and `linkedSignal()` only, with the value type. |
+| Stories | A snippet per story in Storybook's own style. It also handles a render with `argsToTemplate`, with a warning when a snippet is not complete. | The same HTML and TS as the ngcode panel, the literal args, and `computed` with a reason when the code needs the browser. |
+| Sources | Not recorded. | `fieldSources` on each object, and a JSON Schema. |
+
 ## Tabs on a docs page
 
 The tabs are exported from `@ng-nomads/storybook-addon-ngcode/tabs` for custom docs pages built with React, for example under each embedded sample. They are a separate entry so that the main entry has no React code.
@@ -196,7 +225,8 @@ Exports of `@ng-nomads/storybook-addon-ngcode`:
 
 | Export | Kind | Role |
 | --- | --- | --- |
-| default | function | The addon for a CSF Next preview: `definePreview({ addons: [ngcode()] })`. |
+| default | function | The addon for a CSF Next preview: `definePreview({ addons: [ngcode()] })`. Takes `NgCodeAddonOptions`. |
+| `NgCodeAddonOptions`, `NgCodeManifestOptions` | types | The addon options: `{ manifest?: boolean \| { tsconfig?: string } }`. |
 | `storyCode`, `StoryInput`, `StoryCode` | function, types | The files and labels for one story, as the panel shows them. |
 | `CodeFiles`, `CodeFile`, `CodeLabels`, `CodeParameter`, `NgCodeParameter`, `NgCodeOptions` | types | The contract of `parameters.code` and `parameters.ngcode`. |
 | `ADDON_ID`, `PANEL_ID`, `PARAM_KEY`, `NGCODE_PARAM_KEY`, `CODE_TABS` | constants | Ids (`'ng-nomads/ngcode'`), the parameter keys (`'code'`, `'ngcode'`) and the tab list. |
@@ -227,11 +257,12 @@ Your stories need no change: `parameters.code`, `parameters.docs.sampleCode` and
 
 ## Contributing
 
-Source and issues: [github.com/ng-nomads/storybook-addon-ngcode](https://github.com/ng-nomads/storybook-addon-ngcode). Build with `npm run build`. Type check with `npm run check`. Test with `npm test`.
+Source and issues: [github.com/ng-nomads/storybook-addon-ngcode](https://github.com/ng-nomads/storybook-addon-ngcode). Build with `npm run build`. Type check with `npm run check`. Test with `npm test`. After `npm run build-storybook` in `demo/`, `npm run test:demo` also checks the demo manifest against the panel and the schema.
 
 ## Requirements
 
-- Node 20 or later.
+- Node 20 or later (development of this repository: Node 22.12 or later; CI uses Node 24).
+- For the manifest: TypeScript 5.8 or later in the project (an optional peer; every Angular project has it).
 - Storybook 11 and React 18 or 19 (the peer dependencies).
 - For the Angular extras: Angular 21 or 22 with `@storybook/angular` or `@storybook/angular-vite` 11. These peers are optional.
 

@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "components": {
+    "button": {
+      "id": "button",
+      "name": "ButtonComponent",
+      "description": "A button with a label, two variants and a click output.",
+      "docgen": {
+        "$ref": "../services/core/docgen/button.json#/components/button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/button.json#/components/button"
+      }
+    },
+    "card": {
+      "id": "card",
+      "name": "CardComponent",
+      "description": "A card with a title. The body is the projected content.",
+      "docgen": {
+        "$ref": "../services/core/docgen/card.json#/components/card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/card.json#/components/card"
+      }
+    },
+    "list": {
+      "id": "list",
+      "name": "ListComponent",
+      "description": "A list of items with one selected item.",
+      "docgen": {
+        "$ref": "../services/core/docgen/list.json#/components/list"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/list.json#/components/list"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "angular-component-meta",
+    "durationMs": 0
+  }
+}
