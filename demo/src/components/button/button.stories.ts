@@ -16,6 +16,11 @@ export const Generated: Story = {
   args: { label: 'Save changes', disabled: true },
 };
 
+/** The `model()` input `pressed` and the `@Input()` `size`. */
+export const Pressed: Story = {
+  args: { label: 'Bold', pressed: true, size: 'small' },
+};
+
 /** Hand-written files, the same as with storybook-addon-code. */
 export const HandWritten: Story = {
   parameters: {

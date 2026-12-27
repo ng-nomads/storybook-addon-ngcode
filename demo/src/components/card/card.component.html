@@ -1,0 +1,17 @@
+<section [class.elevated]="elevated()" [hidden]="isClosed()">
+  <header>
+    <!-- An icon before the title. -->
+    <ng-content select="[slot=icon]" />
+    <h3>{{ title() }}</h3>
+    <button type="button" aria-label="Close" (click)="close()">x</button>
+  </header>
+  <!-- Extra header content, such as a subtitle. -->
+  <ng-content select="acme-card-header" />
+  <!-- The body of the card. -->
+  <ng-content />
+  @if (footer(); as footerTemplate) {
+    <footer>
+      <ng-container *ngTemplateOutlet="footerTemplate; context: { $implicit: title(), close }" />
+    </footer>
+  }
+</section>

@@ -1,0 +1,13 @@
+<ul (scroll)="scroll($event)">
+  @for (item of visibleItems(); track item.id; let index = $index) {
+    <li [class.selected]="item.id === selectedId()" (click)="select(item)" (mouseenter)="hoverId.set(item.id)">
+      @if (itemTemplate(); as template) {
+        <ng-container *ngTemplateOutlet="template; context: { $implicit: item, index, selected: item.id === selectedId() }" />
+      } @else {
+        {{ item.label }}
+      }
+    </li>
+  } @empty {
+    <li>{{ emptyText }}</li>
+  }
+</ul>
