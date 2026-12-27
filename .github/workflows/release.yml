@@ -4,10 +4,9 @@ name: Release
 #   npm version 1.2.0 && git push --follow-tags
 # Or run this workflow by hand and give the tag.
 #
-# npm login: the repository secret NPM_TOKEN (an npm automation token).
-# Trusted publishing (OIDC) also works: set it on npmjs.com, package settings >
-# Trusted publisher > GitHub Actions, organization ng-nomads, this repository,
-# workflow release.yml. Then the secret is not needed.
+# npm login: trusted publishing (OIDC). npm trusts this workflow (release.yml in
+# ng-nomads/storybook-addon-ngcode), so no npm token is stored. If a secret
+# NPM_TOKEN is added, the workflow uses it instead.
 
 on:
   push:
